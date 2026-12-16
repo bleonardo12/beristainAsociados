@@ -67,22 +67,16 @@ function getGclid(){
     return r.v;
   }catch(e){return ''}
 }
-// Adjunta el origen del anuncio al mensaje de WhatsApp.
+// El mensaje de WhatsApp sale limpio, sin el código del anuncio.
 //
-// Las consultas entran por WhatsApp, casi nunca por el formulario, y todas
-// llegan iguales: no hay manera de saber cuál vino de un anuncio ni de qué
-// búsqueda. Para Google, el que pregunta si es gratis y el propietario que
-// necesita un desalojo son el mismo evento, así que la puja automática busca
-// el toque más barato — y lo encuentra entre los que no contratan.
-//
-// Con la referencia en el mensaje, cuando una consulta termina en cliente ese
-// identificador se sube a Google Ads como conversión offline. Recién ahí la
-// puja aprende a buscar clientes en lugar de toques en el botón.
-function conRef(url){
-  var g=getGclid();
-  if(!g||url.indexOf('ref%3A')>-1)return url;
-  return url+'%0A%0A(ref%3A%20'+encodeURIComponent(g)+')';
-}
+// Hasta diciembre de 2026 se agregaba al final "(ref: <gclid>)", unos cien
+// caracteres al azar, para subir conversiones offline. Nunca se subió
+// ninguna, y lo que sí hacía era que quien llegaba desde un anuncio veía ese
+// código en su mensaje antes de enviarlo: parece un rastreo o una estafa, y
+// en una consulta penal alcanza para que la persona no toque "Enviar".
+// Google igual contaba el toque como conversión, así que el problema no se
+// veía en los informes. El gclid sigue guardado arriba por si se lo necesita.
+function conRef(url){return url}
 Array.prototype.forEach.call(document.querySelectorAll('a[href*="wa.me"]'),function(a){a.href=conRef(a.href)});
 document.addEventListener('click',function(ev){
   var a=ev.target.closest('a');if(!a)return;
