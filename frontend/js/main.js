@@ -67,16 +67,22 @@ function getGclid(){
     return r.v;
   }catch(e){return ''}
 }
-// El mensaje de WhatsApp sale limpio, sin el código del anuncio.
+// Marca de anuncio en el mensaje de WhatsApp.
 //
-// Hasta diciembre de 2026 se agregaba al final "(ref: <gclid>)", unos cien
-// caracteres al azar, para subir conversiones offline. Nunca se subió
-// ninguna, y lo que sí hacía era que quien llegaba desde un anuncio veía ese
-// código en su mensaje antes de enviarlo: parece un rastreo o una estafa, y
-// en una consulta penal alcanza para que la persona no toque "Enviar".
-// Google igual contaba el toque como conversión, así que el problema no se
-// veía en los informes. El gclid sigue guardado arriba por si se lo necesita.
-function conRef(url){return url}
+// Quien llega desde un anuncio de Google (trae gclid) manda el mensaje con una
+// frase final: "Vi el anuncio en Google." Así el estudio sabe qué consultas
+// vienen de la publicidad.
+//
+// Hasta diciembre de 2026 la marca era "(ref: <gclid>)": unos cien caracteres
+// al azar que la persona veía en su mensaje antes de enviarlo. Parecía un
+// rastreo o una estafa, y en una consulta penal alcanza para no tocar
+// "Enviar". Por eso ahora es una frase común. El gclid sigue guardado arriba
+// por si algún día se suben conversiones offline.
+var MARCA_AD='%0A%0AVi%20el%20anuncio%20en%20Google.';
+function conRef(url){
+  if(!getGclid()||url.indexOf(MARCA_AD)>-1)return url;
+  return url+MARCA_AD;
+}
 Array.prototype.forEach.call(document.querySelectorAll('a[href*="wa.me"]'),function(a){a.href=conRef(a.href)});
 document.addEventListener('click',function(ev){
   var a=ev.target.closest('a');if(!a)return;
