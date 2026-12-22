@@ -19,6 +19,22 @@ Búsqueda en Google ("necesito un abogado penalista", "abogado de desalojos")
   primero y después piden que los llamen.
 - El mensaje de WhatsApp prellenado tiene que salir limpio, sin códigos.
 
+## Feria judicial de enero
+- En la feria de enero solo sirven las causas penales; civil no sirve.
+  La campaña Civil se pausa durante la feria y se reactiva el 1 de febrero.
+- Las páginas penales muestran solas un aviso de guardia en feria
+  (del 15 de diciembre al 31 de enero; lo maneja js/main.js).
+
+## Lo que funcionó en penal (no repetir el error)
+- Del 20/8 al 18/9 de 2026 la campaña "Penal Defensa - Imputados" (ex
+  "Penal Urgencia 2.0") trajo 19 contactos con ARS 115.000, a 1.000–3.000
+  por clic: "abogado penalista" exacta, "abogado penal" frase, "estudio
+  juridico penal" frase, "me acusan de estafa" frase, "abogado estafa" frase.
+- Después esas palabras se pausaron y se pasaron a "Penal Generico", donde la
+  misma búsqueda cuesta ~9.000 por clic y casi no trajo contactos.
+- El 22/12/2026 se reactivaron en Imputados y se pausaron los duplicados en
+  Penal Generico. Antes de reestructurar penal, comparar contra ese período.
+
 ## Reglas para Google Ads
 - Ofertas **competitivas de verdad** en penal: no quedarse abajo de la primera
   página. Tampoco regalar plata.

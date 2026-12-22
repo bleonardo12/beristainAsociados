@@ -83,6 +83,11 @@ function conRef(url){
   if(!getGclid()||url.indexOf(MARCA_AD)>-1)return url;
   return url+MARCA_AD;
 }
+// Aviso de feria judicial de enero en las páginas penales: se muestra del
+// 15 de diciembre al 31 de enero y se apaga solo.
+(function(){var f=document.querySelector('.feria');if(!f)return;
+  var h=new Date(),mes=h.getMonth(),dia=h.getDate();
+  if((mes===11&&dia>=15)||mes===0)f.hidden=false})();
 Array.prototype.forEach.call(document.querySelectorAll('a[href*="wa.me"]'),function(a){a.href=conRef(a.href)});
 document.addEventListener('click',function(ev){
   var a=ev.target.closest('a');if(!a)return;
