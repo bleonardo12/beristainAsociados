@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Tarjeta de guardia "Si te detienen" 9 x 5</title>
+<link rel="stylesheet" href="base.css">
+<style>
+/* Tarjeta de bolsillo: 90 x 50 mm de corte, 96 x 56 mm con sangrado.
+   Se entrega en mano para que la guarden en la billetera.
+   El QR abre WhatsApp con el mensaje escrito ("Tengo su tarjeta de guardia."). */
+.pag{width:96mm;height:56mm}
+.seg{inset:calc(var(--sangre) + 4.5mm)}
+/* Frente oscuro: los derechos */
+.frente{background:var(--tinta);color:var(--papel)}
+.frente .seg{display:flex;flex-direction:column;justify-content:center}
+.frente .mini{color:#B9B3A8;font-size:5.6pt}
+.titulo{font-family:var(--serif);font-weight:500;font-size:20pt;line-height:1;margin:1.6mm 0 2.8mm;padding-bottom:2.4mm;border-bottom:3px double #5A5F64}
+.frente ol{list-style:none;counter-reset:n;font-size:8.4pt;line-height:1.6}
+.frente li{counter-increment:n;display:flex;gap:2mm}
+.frente li::before{content:counter(n);font-family:var(--serif);font-weight:500;color:#B9B3A8;width:2.4mm}
+.frente b{font-weight:600}
+/* Dorso claro: a quién llamar */
+.dorso .seg{display:grid;grid-template-columns:1fr 19mm;column-gap:4mm;align-items:center}
+.dorso .mini{font-size:5.6pt}
+.tel{font-family:var(--serif);font-weight:500;font-size:15pt;line-height:1.1;margin:1.6mm 0 .6mm;display:flex;align-items:center;gap:1.6mm}
+.tel img{width:4mm;height:4mm}
+.g{font-size:6.6pt;color:var(--tinta2)}
+.firma{margin-top:3mm;padding-top:2.2mm;border-top:1px solid var(--linea);font-size:6pt;line-height:1.5;color:var(--tinta2)}
+.firma .n{font-family:var(--serif);font-weight:500;font-size:8pt;letter-spacing:.1em;text-transform:uppercase;color:var(--tinta)}
+.qr{text-align:center}
+.qr img{width:19mm;height:19mm;display:block}
+.qr small{display:block;font-size:4.8pt;font-weight:600;margin-top:1mm;line-height:1.3}
+</style></head><body>
+
+<section class="pag frente"><div class="seg">
+  <div class="mini">Guardala en la billetera</div>
+  <div class="titulo">Si te detienen</div>
+  <ol>
+    <li><span><b>No declares</b> sin tu abogado.</span></li>
+    <li><span><b>No firmes nada</b> sin leerlo.</span></li>
+    <li><span><b>Pedí avisar</b> a tu familia y a tu abogado.</span></li>
+  </ol>
+</div></section>
+
+<section class="pag dorso"><div class="seg">
+  <div>
+    <div class="mini">Abogado penalista · Guardia 24 hs</div>
+    <div class="tel num"><img src="whatsapp-icono.svg" alt="">11 3591-3161</div>
+    <div class="g">WhatsApp y llamadas, de día y de noche</div>
+    <div class="firma">
+      <div class="n">Beristain &amp; Asociados</div>
+      Dr. Leonardo Beristain · CPACF T° 146 F° 648
+    </div>
+  </div>
+  <div class="qr"><img src="qr-wa-derechos.svg" alt=""><small>Escaneá y<br>escribinos</small></div>
+</div></section>
+</body></html>
