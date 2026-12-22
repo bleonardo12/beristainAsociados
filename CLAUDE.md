@@ -39,7 +39,16 @@ Búsqueda en Google ("necesito un abogado penalista", "abogado de desalojos")
 - Ofertas **competitivas de verdad** en penal: no quedarse abajo de la primera
   página. Tampoco regalar plata.
 - **No recortar penal para pasarle plata a civil** sin que él lo pida.
-  Presupuesto de Penal Genérico: 31.000 por día, decidido por él.
+- **La plata va donde rinde.** Él puede invertir mucho más, pero solo en lo
+  que trae contactos reales. Se mide con los mensajes que le llegan con
+  "Vi el anuncio en Google.", no con las conversiones de Google.
+  Referencia: agosto–septiembre 2026, ~6.000 pesos por contacto.
+  - Presupuestos desde el 22/12/2026: Imputados 20.000 por día (la que
+    rindió), Detenidos 12.000, Penal Genérico 8.000 (antes 31.000; rindió
+    3 contactos con 190.000).
+  - Regla de prueba: con los primeros ~120.000 gastados, si llegan 6 o más
+    contactos penales reales, se sube el presupuesto de lo que los trajo; si
+    llegan menos de 3, se frena y se revisa antes de seguir gastando.
 - Cuidar la cuota de llamadas de Adspirer (150 por mes): no gastarla en una
   sola sesión.
 - Puede hacerse sin pedir permiso cada vez, mientras respete estas premisas.
