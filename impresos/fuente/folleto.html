@@ -1,83 +1,57 @@
 <!DOCTYPE html>
-<html lang="es"><head><meta charset="utf-8"><title>Folleto penal A5</title>
+<html lang="es"><head><meta charset="utf-8"><title>Folletos penales A5 — disparadores</title>
 <link rel="stylesheet" href="base.css">
 <style>
-/* A5: 148 x 210 mm de corte, 154 x 216 mm con sangrado. */
+/* A5: 148 x 210 mm de corte, 154 x 216 mm con sangrado. Una sola cara:
+   sirve para pegar y para entregar en mano. Tres versiones, mismo diseño. */
 .pag{width:154mm;height:216mm}
 .seg{display:flex;flex-direction:column}
 .cab{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:3mm;border-bottom:3px double var(--linea)}
-.marca-n{font-size:25pt;margin-top:9mm}
-.lema{font-family:var(--serif);font-size:15.5pt;line-height:1.25;margin-top:8mm;padding-top:6mm;border-top:1px solid var(--linea)}
-.intro{font-size:9.5pt;line-height:1.5;color:var(--tinta2);margin-top:4mm;padding-left:3.5mm;border-left:1px solid var(--sepia)}
-.lista{list-style:none;margin-top:7mm;border-top:1px solid var(--linea)}
-.lista li{display:flex;gap:4mm;align-items:baseline;padding:2.3mm 0;border-bottom:1px solid var(--linea);font-size:10.5pt}
-.lista b{font-family:var(--serif);font-weight:400;font-size:12pt;min-width:44mm}
-.lista span{color:var(--tinta2);font-size:8.5pt;line-height:1.35}
-.pie{margin-top:auto;display:flex;gap:6mm;align-items:flex-end;padding-top:6mm;border-top:3px double var(--linea)}
-.contacto{flex:1}
-.contacto .g{font-size:8.5pt;color:var(--tinta2)}
-.tel{font-family:var(--serif);font-size:27pt;line-height:1.1;margin:1.5mm 0 1mm}
-.contacto .wa{font-size:8.5pt;font-weight:600}
-.qr{width:27mm;text-align:center;padding-left:2mm;box-sizing:content-box}
-.qr img{width:27mm;height:27mm;display:block}
-.qr small{display:block;font-size:6.5pt;color:var(--tinta2);margin-top:1.5mm;line-height:1.3}
-.mat{font-size:6.8pt;color:var(--gris);margin-top:4mm;line-height:1.45}
-/* Dorso */
-.dorso h2{font-family:var(--serif);font-weight:400;font-size:21pt;line-height:1.15;margin-top:8mm}
-.dorso .sub{font-size:9.5pt;color:var(--tinta2);margin-top:3mm;line-height:1.5}
-.pasos{list-style:none;margin-top:7mm;counter-reset:p}
-.pasos li{counter-increment:p;display:grid;grid-template-columns:11mm 1fr;padding:3.4mm 0;border-top:1px solid var(--linea)}
-.pasos li:last-child{border-bottom:1px solid var(--linea)}
-.pasos li::before{content:counter(p,upper-roman);font-family:var(--serif);font-size:12pt;color:var(--sepia);line-height:1.2}
-.pasos b{display:block;font-family:var(--serif);font-weight:400;font-size:12.5pt;line-height:1.25}
-.pasos p{font-size:8.8pt;line-height:1.45;color:var(--tinta2);margin-top:1mm}
-.aviso{font-size:6.8pt;color:var(--gris);margin-top:3mm;line-height:1.4}
+.gancho{font-family:var(--serif);font-weight:400;font-size:47pt;line-height:1.06;margin-top:auto;text-wrap:balance}
+.sub{font-size:13pt;color:var(--tinta2);margin-top:9mm;padding-left:4mm;border-left:1px solid var(--sepia);line-height:1.5}
+.contacto{margin-top:auto;display:flex;gap:7mm;align-items:flex-end;padding-top:8mm;border-top:3px double var(--linea)}
+.contacto .izq{flex:1}
+.g{font-size:9.5pt;color:var(--tinta2)}
+.tel{font-family:var(--serif);font-size:44pt;line-height:1.05;margin:2mm 0 1.5mm}
+.wa{font-size:10pt;font-weight:600}
+.qr{width:30mm;text-align:center}
+.qr img{width:30mm;height:30mm;display:block}
+.qr small{display:block;font-size:7pt;color:var(--tinta2);margin-top:1.8mm}
+.firma{display:flex;justify-content:space-between;align-items:baseline;margin-top:7mm;padding-top:3mm;border-top:1px solid var(--linea)}
+.firma .n{font-family:var(--serif);font-size:10.5pt;letter-spacing:.08em;text-transform:uppercase}
+.firma .m{font-size:6.8pt;color:var(--gris);text-align:right;line-height:1.4}
 </style></head><body>
 
-<!-- FRENTE -->
-<section class="pag"><div class="seg">
-  <div class="cab"><span class="mini">Defensa penal</span><span class="mini">Guardia 24 hs</span></div>
-  <h1 class="marca-n">Beristain<span class="y">&amp; Asociados</span><span class="ab">Abogados</span></h1>
-  <p class="lema">Nadie debería enfrentar un proceso penal sin defensa.</p>
-  <p class="intro">Abogado penalista en la Ciudad de Buenos Aires y el Gran Buenos Aires. Trato directo con el abogado, de día y de noche.</p>
-  <ul class="lista">
-    <li><b>Personas detenidas</b><span>Asistencia en comisaría o alcaidía y pedido de libertad.</span></li>
-    <li><b>Allanamientos</b><span>Control de la orden y del acta, restitución de bienes.</span></li>
-    <li><b>Citación a indagatoria</b><span>Lectura del expediente y estrategia antes de declarar.</span></li>
-    <li><b>Pedido de captura</b><span>Eximición de prisión y presentación espontánea.</span></li>
-    <li><b>Excarcelaciones</b><span>Pedido de libertad durante el proceso.</span></li>
-    <li><b>Denuncias penales</b><span>Defensa de personas denunciadas o imputadas.</span></li>
-  </ul>
-  <div class="pie">
-    <div class="contacto">
-      <div class="g">Guardia penal, todos los días, las 24 horas</div>
+<template id="t"><section class="pag"><div class="seg">
+  <div class="cab"><span class="mini">Abogado penalista</span><span class="mini">Guardia 24 hs</span></div>
+  <h1 class="gancho"></h1>
+  <p class="sub"></p>
+  <div class="contacto">
+    <div class="izq">
+      <div class="g">Todos los días, las 24 horas</div>
       <div class="tel num">11 3591-3161</div>
       <div class="wa">WhatsApp y llamadas</div>
-      <div class="mat">Dr. Leonardo Beristain · Abogado (UBA)<br>CPACF T° 146 F° 648 · C.A. La Matanza T° XII F° 289</div>
     </div>
-    <div class="qr"><img src="qr-folleto.svg" alt=""><small>Escaneá para<br>ver la web</small></div>
+    <div class="qr"><img alt=""><small>Escaneá</small></div>
   </div>
-</div></section>
+  <div class="firma">
+    <span class="n">Beristain &amp; Asociados</span>
+    <span class="m">Dr. Leonardo Beristain · Abogado (UBA)<br>CPACF T° 146 F° 648</span>
+  </div>
+</div></section></template>
 
-<!-- DORSO -->
-<section class="pag dorso"><div class="seg">
-  <div class="cab"><span class="mini">Beristain &amp; Asociados · Abogados</span><span class="mini">Guardia 24 hs</span></div>
-  <h2>Si detienen a un familiar</h2>
-  <p class="sub">Las primeras horas de una detención definen buena parte de lo que pasa después. Estos son los pasos que más importan.</p>
-  <ol class="pasos">
-    <li><div><b>No declarar sin abogado</b><p>Nadie está obligado a declarar contra sí mismo (art. 18 de la Constitución Nacional). Hasta que haya un abogado presente, alcanza con dar los datos de identidad.</p></div></li>
-    <li><div><b>No firmar nada sin leerlo</b><p>Ni sin saber qué es. Si no se entiende, se pide asistencia legal antes de firmar.</p></div></li>
-    <li><div><b>Conseguir los datos</b><p>Dónde está alojada la persona (comisaría o alcaidía, con dirección), por qué causa, y si ya declaró o está citada a declarar.</p></div></li>
-    <li><div><b>Llamar a un abogado antes que a nadie</b><p>El abogado defensor puede entrevistarse con la persona detenida antes de cualquier declaración y controlar que el procedimiento sea correcto.</p></div></li>
-  </ol>
-  <div class="pie">
-    <div class="contacto">
-      <div class="g">Guardia penal, todos los días, las 24 horas</div>
-      <div class="tel num">11 3591-3161</div>
-      <div class="wa">WhatsApp y llamadas</div>
-      <div class="aviso">Información general. No reemplaza el asesoramiento profesional sobre cada caso.</div>
-    </div>
-    <div class="qr"><img src="qr-folleto.svg" alt=""><small>Escaneá para<br>ver la web</small></div>
-  </div>
-</div></section>
+<script>
+// Cada versión tiene su QR (utm_content distinto) para saber cuál trae más consultas.
+[
+  ['¿Necesitás un abogado penalista?','Defensa penal en CABA y Gran Buenos Aires.','qr-f-penalista.svg'],
+  ['¿Detuvieron a un familiar?','Que no declare nada sin abogado. Escribinos o llamá ahora, de día o de noche.','qr-f-detenido.svg'],
+  ['¿Te citaron a declarar en una causa penal?','No vayas sin abogado. Consultá antes de la fecha.','qr-f-citacion.svg']
+].forEach(function(v){
+  var n=document.getElementById('t').content.cloneNode(true);
+  n.querySelector('.gancho').textContent=v[0];
+  n.querySelector('.sub').textContent=v[1];
+  n.querySelector('.qr img').src=v[2];
+  document.body.appendChild(n);
+});
+</script>
 </body></html>
