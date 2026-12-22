@@ -1,7 +1,8 @@
-@font-face{font-family:'Marcellus';src:url(../../frontend/fonts/marcellus-latin.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:400;src:url(fonts/ebgaramond-400.woff2) format('woff2')}
+@font-face{font-family:'EB Garamond';font-weight:500;src:url(fonts/ebgaramond-500.woff2) format('woff2')}
 @font-face{font-family:'Albert Sans';font-weight:400 700;src:url(../../frontend/fonts/albert-sans-latin.woff2) format('woff2')}
 :root{--papel:#F4F1EA;--linea:#D9D1C1;--tinta:#1F2428;--tinta2:#4A4F55;--gris:#857F74;--sepia:#8C6B58;
-  --serif:'Marcellus',Georgia,serif;--sans:'Albert Sans',Arial,sans-serif;--sangre:3mm}
+  --serif:'EB Garamond',Georgia,serif;--sans:'Albert Sans',Arial,sans-serif;--sangre:3mm}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{font-family:var(--sans);color:var(--tinta);background:none}

@@ -2,27 +2,40 @@
 <html lang="es"><head><meta charset="utf-8"><title>Folletos penales A5 — disparadores</title>
 <link rel="stylesheet" href="base.css">
 <style>
-/* A5: 148 x 210 mm de corte, 154 x 216 mm con sangrado. Una sola cara:
-   sirve para pegar y para entregar en mano. Tres versiones, mismo diseño. */
+/* A5: 148 x 210 mm de corte, 154 x 216 mm con sangrado.
+   Tres versiones de frente (una pregunta cada una) con el mismo dorso oscuro.
+   El PDF sale en pares: frente 1, dorso, frente 2, dorso, frente 3, dorso. */
 .pag{width:154mm;height:216mm}
 .seg{display:flex;flex-direction:column}
 .cab{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:3mm;border-bottom:3px double var(--linea)}
-.gancho{font-family:var(--serif);font-weight:400;font-size:47pt;line-height:1.06;margin-top:auto;text-wrap:balance}
+.gancho{font-family:var(--serif);font-weight:500;font-size:50pt;line-height:1.04;margin-top:auto;text-wrap:balance;letter-spacing:-.005em}
 .sub{font-size:13pt;color:var(--tinta2);margin-top:9mm;padding-left:4mm;border-left:1px solid var(--sepia);line-height:1.5}
 .contacto{margin-top:auto;display:flex;gap:7mm;align-items:flex-end;padding-top:8mm;border-top:3px double var(--linea)}
 .contacto .izq{flex:1}
 .g{font-size:9.5pt;color:var(--tinta2)}
-.tel{font-family:var(--serif);font-size:44pt;line-height:1.05;margin:2mm 0 1.5mm}
+.tel{font-family:var(--serif);font-weight:500;font-size:46pt;line-height:1.05;margin:2mm 0 1.5mm}
 .wa{font-size:10pt;font-weight:600}
 .qr{width:30mm;text-align:center}
 .qr img{width:30mm;height:30mm;display:block}
 .qr small{display:block;font-size:7pt;color:var(--tinta2);margin-top:1.8mm}
 .firma{display:flex;justify-content:space-between;align-items:baseline;margin-top:7mm;padding-top:3mm;border-top:1px solid var(--linea)}
-.firma .n{font-family:var(--serif);font-size:10.5pt;letter-spacing:.08em;text-transform:uppercase}
+.firma .n{font-family:var(--serif);font-weight:500;font-size:11.5pt;letter-spacing:.1em;text-transform:uppercase}
 .firma .m{font-size:6.8pt;color:var(--gris);text-align:right;line-height:1.4}
-</style></head><body>
+/* Dorso oscuro */
+.dorso{background:var(--tinta);color:var(--papel)}
+.dorso .seg{align-items:center;text-align:center;justify-content:center}
+.dorso .marca-n{font-size:40pt;font-weight:500}
+.dorso .marca-n .ab{color:#B9B3A8}
+.dorso .filete{width:34mm;border-top:3px double #5A5F64;margin:10mm 0 7mm}
+.dorso .mini{color:#B9B3A8;font-size:9pt}
+.dorso .temas{font-family:var(--serif);font-size:15pt;line-height:1.7;margin-top:12mm;color:#E4DFD5}
+.dorso .temas span{white-space:nowrap}
+.dorso .tel{color:var(--papel);margin-top:16mm;font-size:40pt}
+.dorso .wa{color:#B9B3A8;font-weight:500}
+</style>
+</head><body>
 
-<template id="t"><section class="pag"><div class="seg">
+<template id="frente"><section class="pag"><div class="seg">
   <div class="cab"><span class="mini">Abogado penalista</span><span class="mini">Guardia 24 hs</span></div>
   <h1 class="gancho"></h1>
   <p class="sub"></p>
@@ -40,6 +53,18 @@
   </div>
 </div></section></template>
 
+<template id="dorso"><section class="pag dorso"><div class="seg">
+  <div class="marca-n">Beristain<span class="y">&amp; Asociados</span><span class="ab">Abogados</span></div>
+  <div class="filete"></div>
+  <div class="mini">Abogado penalista · Guardia 24 hs</div>
+  <div class="temas">
+    <span>Detenidos</span> · <span>Allanamientos</span> · <span>Indagatorias</span><br>
+    <span>Excarcelaciones</span> · <span>Pedidos de captura</span>
+  </div>
+  <div class="tel num">11 3591-3161</div>
+  <div class="wa">WhatsApp y llamadas · Todos los días, las 24 horas</div>
+</div></section></template>
+
 <script>
 // Cada versión tiene su QR (utm_content distinto) para saber cuál trae más consultas.
 [
@@ -47,11 +72,12 @@
   ['¿Detuvieron a un familiar?','Que no declare nada sin abogado. Escribinos o llamá ahora, de día o de noche.','qr-f-detenido.svg'],
   ['¿Te citaron a declarar en una causa penal?','No vayas sin abogado. Consultá antes de la fecha.','qr-f-citacion.svg']
 ].forEach(function(v){
-  var n=document.getElementById('t').content.cloneNode(true);
-  n.querySelector('.gancho').textContent=v[0];
-  n.querySelector('.sub').textContent=v[1];
-  n.querySelector('.qr img').src=v[2];
-  document.body.appendChild(n);
+  var f=document.getElementById('frente').content.cloneNode(true);
+  f.querySelector('.gancho').textContent=v[0];
+  f.querySelector('.sub').textContent=v[1];
+  f.querySelector('.qr img').src=v[2];
+  document.body.appendChild(f);
+  document.body.appendChild(document.getElementById('dorso').content.cloneNode(true));
 });
 </script>
 </body></html>
