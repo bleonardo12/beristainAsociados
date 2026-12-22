@@ -78,10 +78,23 @@ function getGclid(){
 // rastreo o una estafa, y en una consulta penal alcanza para no tocar
 // "Enviar". Por eso ahora es una frase común. El gclid sigue guardado arriba
 // por si algún día se suben conversiones offline.
+//
+// Lo mismo con los impresos: el QR del folleto y el de la tarjeta traen
+// utm_source=folleto o utm_source=tarjeta, y el mensaje termina con
+// "Tengo su folleto." o "Tengo su tarjeta." Se guarda 90 días, como el gclid.
 var MARCA_AD='%0A%0AVi%20el%20anuncio%20en%20Google.';
+var MARCAS_IMPRESO={folleto:'%0A%0ATengo%20su%20folleto.',tarjeta:'%0A%0ATengo%20su%20tarjeta.'};
+try{var _o=new URLSearchParams(location.search).get('utm_source');
+    if(MARCAS_IMPRESO[_o])localStorage.setItem('impreso',JSON.stringify({v:_o,t:Date.now()}))}catch(e){}
+function getImpreso(){
+  try{var r=JSON.parse(localStorage.getItem('impreso')||'null');
+    if(!r||!MARCAS_IMPRESO[r.v]||Date.now()-r.t>GCLID_DIAS*864e5)return '';
+    return r.v}catch(e){return ''}
+}
 function conRef(url){
-  if(!getGclid()||url.indexOf(MARCA_AD)>-1)return url;
-  return url+MARCA_AD;
+  var marca=getGclid()?MARCA_AD:(MARCAS_IMPRESO[getImpreso()]||'');
+  if(!marca||url.indexOf(marca)>-1)return url;
+  return url+marca;
 }
 // Aviso de feria judicial de enero en las páginas penales: se muestra del
 // 15 de diciembre al 31 de enero y se apaga solo.

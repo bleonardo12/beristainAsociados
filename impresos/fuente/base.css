@@ -1,0 +1,18 @@
+@font-face{font-family:'Marcellus';src:url(../../frontend/fonts/marcellus-latin.woff2) format('woff2')}
+@font-face{font-family:'Albert Sans';font-weight:400 700;src:url(../../frontend/fonts/albert-sans-latin.woff2) format('woff2')}
+:root{--papel:#F4F1EA;--linea:#D9D1C1;--tinta:#1F2428;--tinta2:#4A4F55;--gris:#857F74;--sepia:#8C6B58;
+  --serif:'Marcellus',Georgia,serif;--sans:'Albert Sans',Arial,sans-serif;--sangre:3mm}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:var(--sans);color:var(--tinta);background:none}
+/* Cada .pag mide el corte más 3 mm de sangrado por lado. */
+.pag{position:relative;overflow:hidden;background:var(--papel);break-after:page}
+.pag:last-child{break-after:auto}
+/* Zona segura: 5 mm hacia adentro del corte. */
+.seg{position:absolute;inset:calc(var(--sangre) + 5mm)}
+.marca-n{font-family:var(--serif);text-transform:uppercase;letter-spacing:.1em;line-height:1}
+.marca-n .y{display:block;font-size:.62em;letter-spacing:.2em;margin-top:.3em}
+.marca-n .ab{display:block;font-size:.4em;letter-spacing:1em;margin-top:.75em;color:var(--tinta2)}
+.mini{font-size:7pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--tinta2)}
+.doble{border:0;border-top:3px double var(--linea)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
